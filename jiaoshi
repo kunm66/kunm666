@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师每周锻炼时间选择系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 87, 146, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a6dbb 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .teacher-input-section {
+            background-color: #f8fbff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #e1efff;
+        }
+        
+        h2 {
+            color: #1a6dbb;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: #1a6dbb;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #d1e3ff;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #1a6dbb;
+            box-shadow: 0 0 0 3px rgba(26, 109, 187, 0.2);
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #1a6dbb 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(26, 109, 187, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+        
+        .btn-add:hover {
+            box-shadow: 0 7px 14px rgba(40, 167, 69, 0.2);
+        }
+        
+        .days-selection {
+            margin-bottom: 30px;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .day-option {
+            background-color: #f8fbff;
+            border: 2px solid #e1efff;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .day-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .day-option.selected {
+            background-color: #e7f3ff;
+            border-color: #1a6dbb;
+            color: #1a6dbb;
+        }
+        
+        .day-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .day-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .selection-status {
+            background-color: #f0f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1a6dbb;
+        }
+        
+        .selection-status p {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .teachers-list {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .list-header {
+            background-color: #f8fbff;
+            padding: 18px 25px;
+            font-weight: 700;
+            color: #1a6dbb;
+            border-bottom: 1px solid #e1efff;
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr;
+        }
+        
+        .teacher-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr;
+            align-items: center;
+        }
+        
+        .teacher-item:last-child {
+            border-bottom: none;
+        }
+        
+        .teacher-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .teacher-days {
+            color: #1a6dbb;
+            font-weight: 500;
+        }
+        
+        .delete-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ff5252;
+            transform: scale(1.1);
+        }
+        
+        .empty-list {
+            padding: 40px 20px;
+            text-align: center;
+            color: #7f8c8d;
+        }
+        
+        .empty-list i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .summary-section {
+            background-color: #f8fbff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #e1efff;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .day-summary {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.03);
+        }
+        
+        .day-summary h4 {
+            color: #1a6dbb;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .teachers-count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #6c5ce7 0%, #8e44ad 100%);
+            margin-top: 20px;
+        }
+        
+        .export-btn:hover {
+            box-shadow: 0 7px 14px rgba(108, 92, 231, 0.2);
+        }
+        
+        .instructions {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 30px;
+        }
+        
+        .instructions h3 {
+            color: #e6a700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .days-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .list-header, .teacher-item {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .form-control {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .list-header, .teacher-item {
+                grid-template-columns: 1fr 1fr 0.5fr;
+                font-size: 0.9rem;
+                padding: 15px;
+            }
+        }
+        
+        .selected-count {
+            display: inline-block;
+            background-color: #1a6dbb;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chalkboard-teacher"></i> 教师每周锻炼时间选择系统</h1>
+            <p class="subtitle">请每位教师从周一至周五中选择两天作为每周固定锻炼时间，系统将自动收集和统计所有教师的选择</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> 使用说明</h3>
+                <ul>
+                    <li>每位教师需从周一至周五中选择<strong>恰好两天</strong>作为每周固定锻炼时间</li>
+                    <li>在下方输入教师姓名，然后点击需要选择的两天</li>
+                    <li>已选择的日期会高亮显示，点击已选日期可以取消选择</li>
+                    <li>添加教师后，可以在下方列表中查看、修改或删除教师的选择</li>
+                </ul>
+            </div>
+            
+            <div class="teacher-input-section">
+                <h2><i class="fas fa-user-plus"></i> 添加教师</h2>
+                <div class="input-group">
+                    <div class="form-control">
+                        <label for="teacherName">教师姓名</label>
+                        <input type="text" id="teacherName" placeholder="请输入教师姓名">
+                    </div>
+                </div>
+                
+                <div class="days-selection">
+                    <h2><i class="far fa-calendar-check"></i> 选择锻炼日期 <span id="selectedDaysCount" class="selected-count">0</span>/2</h2>
+                    <div class="selection-status">
+                        <p>当前已选择: <span id="selectedDaysText">无</span></p>
+                    </div>
+                    
+                    <div class="days-grid">
+                        <div class="day-option" data-day="monday">
+                            <div class="day-name">星期一</div>
+                            <div class="day-desc">Monday</div>
+                        </div>
+                        <div class="day-option" data-day="tuesday">
+                            <div class="day-name">星期二</div>
+                            <div class="day-desc">Tuesday</div>
+                        </div>
+                        <div class="day-option" data-day="wednesday">
+                            <div class="day-name">星期三</div>
+                            <div class="day-desc">Wednesday</div>
+                        </div>
+                        <div class="day-option" data-day="thursday">
+                            <div class="day-name">星期四</div>
+                            <div class="day-desc">Thursday</div>
+                        </div>
+                        <div class="day-option" data-day="friday">
+                            <div class="day-name">星期五</div>
+                            <div class="day-desc">Friday</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="addTeacherBtn" class="btn btn-add">
+                    <i class="fas fa-plus-circle"></i> 添加教师
+                </button>
+            </div>
+            
+            <div class="teachers-list-section">
+                <h2><i class="fas fa-list-ul"></i> 教师选择列表</h2>
+                <div class="teachers-list">
+                    <div class="list-header">
+                        <div>教师姓名</div>
+                        <div>选择的锻炼日</div>
+                        <div>操作</div>
+                    </div>
+                    
+                    <div id="teachersListContainer">
+                        <!-- 教师列表将动态添加到这里 -->
+                        <div class="empty-list" id="emptyListMessage">
+                            <i class="far fa-clipboard"></i>
+                            <p>暂无教师信息，请在上方添加教师</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2><i class="fas fa-chart-pie"></i> 统计概览</h2>
+                <div class="summary-grid" id="summaryGrid">
+                    <!-- 统计信息将动态生成 -->
+                </div>
+                
+                <button id="exportDataBtn" class="btn export-btn">
+                    <i class="fas fa-download"></i> 导出数据
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 教师数据存储
+        let teachers = JSON.parse(localStorage.getItem('teacherExerciseData')) || [];
+        let selectedDays = [];
+        
+        // 星期映射
+        const dayMap = {
+            'monday': '星期一',
+            'tuesday': '星期二',
+            'wednesday': '星期三',
+            'thursday': '星期四',
+            'friday': '星期五'
+        };
+        
+        // 星期缩写
+        const dayShortMap = {
+            'monday': '一',
+            'tuesday': '二',
+            'wednesday': '三',
+            'thursday': '四',
+            'friday': '五'
+        };
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载保存的数据
+            loadTeachers();
+            updateSummary();
+            
+            // 日期选择事件
+            document.querySelectorAll('.day-option').forEach(day => {
+                day.addEventListener('click', function() {
+                    const dayValue = this.getAttribute('data-day');
+                    toggleDaySelection(dayValue);
+                });
+            });
+            
+            // 添加教师按钮事件
+            document.getElementById('addTeacherBtn').addEventListener('click', addTeacher);
+            
+            // 导出数据按钮事件
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            
+            // 允许按回车键添加教师
+            document.getElementById('teacherName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTeacher();
+                }
+            });
+        });
+        
+        // 切换日期选择
+        function toggleDaySelection(dayValue) {
+            const index = selectedDays.indexOf(dayValue);
+            
+            if (index === -1) {
+                // 如果未选择，检查是否已选了两天
+                if (selectedDays.length >= 2) {
+                    alert('每位教师最多只能选择两天！');
+                    return;
+                }
+                selectedDays.push(dayValue);
+            } else {
+                // 如果已选择，则取消选择
+                selectedDays.splice(index, 1);
+            }
+            
+            updateSelectedDaysDisplay();
+        }
+        
+        // 更新已选日期显示
+        function updateSelectedDaysDisplay() {
+            // 更新已选日期的视觉状态
+            document.querySelectorAll('.day-option').forEach(day => {
+                const dayValue = day.getAttribute('data-day');
+                if (selectedDays.includes(dayValue)) {
+                    day.classList.add('selected');
+                } else {
+                    day.classList.remove('selected');
+                }
+            });
+            
+            // 更新计数
+            document.getElementById('selectedDaysCount').textContent = selectedDays.length;
+            
+            // 更新已选日期文本
+            const selectedDaysText = selectedDays.map(day => dayMap[day]).join('，');
+            document.getElementById('selectedDaysText').textContent = selectedDaysText || '无';
+        }
+        
+        // 添加教师
+        function addTeacher() {
+            const teacherName = document.getElementById('teacherName').value.trim();
+            
+            // 验证输入
+            if (!teacherName) {
+                alert('请输入教师姓名！');
+                return;
+            }
+            
+            if (selectedDays.length !== 2) {
+                alert('请选择恰好两天作为锻炼时间！');
+                return;
+            }
+            
+            // 检查是否已存在同名教师
+            if (teachers.some(teacher => teacher.name === teacherName)) {
+                alert('该教师已存在，请修改姓名或删除原有记录！');
+                return;
+            }
+            
+            // 创建教师对象
+            const teacher = {
+                id: Date.now(), // 使用时间戳作为ID
+                name: teacherName,
+                days: [...selectedDays] // 复制数组
+            };
+            
+            // 添加到教师列表
+            teachers.push(teacher);
+            
+            // 保存到本地存储
+            saveTeachers();
+            
+            // 更新显示
+            updateTeachersList();
+            updateSummary();
+            
+            // 清空表单
+            document.getElementById('teacherName').value = '';
+            selectedDays = [];
+            updateSelectedDaysDisplay();
+            
+            // 显示成功消息
+            showMessage(`已成功添加 ${teacherName} 教师，选择时间为：${selectedDays.map(day => dayMap[day]).join('，')}`);
+        }
+        
+        // 删除教师
+        function deleteTeacher(id) {
+            if (confirm('确定要删除这位教师的选择记录吗？')) {
+                teachers = teachers.filter(teacher => teacher.id !== id);
+                saveTeachers();
+                updateTeachersList();
+                updateSummary();
+            }
+        }
+        
+        // 编辑教师（重新选择日期）
+        function editTeacher(id) {
+            const teacher = teachers.find(teacher => teacher.id === id);
+            if (!teacher) return;
+            
+            // 将教师信息填入表单
+            document.getElementById('teacherName').value = teacher.name;
+            selectedDays = [...teacher.days];
+            updateSelectedDaysDisplay();
+            
+            // 从列表中移除该教师
+            teachers = teachers.filter(t => t.id !== id);
+            saveTeachers();
+            updateTeachersList();
+            updateSummary();
+            
+            showMessage(`已加载 ${teacher.name} 的信息，可以修改后重新添加`);
+        }
+        
+        // 更新教师列表显示
+        function updateTeachersList() {
+            const container = document.getElementById('teachersListContainer');
+            const emptyMessage = document.getElementById('emptyListMessage');
+            
+            if (teachers.length === 0) {
+                container.innerHTML = '<div class="empty-list" id="emptyListMessage"><i class="far fa-clipboard"></i><p>暂无教师信息，请在上方添加教师</p></div>';
+                return;
+            }
+            
+            // 移除空状态消息
+            if (emptyMessage) {
+                emptyMessage.remove();
+            }
+            
+            // 生成教师列表HTML
+            let html = '';
+            teachers.forEach(teacher => {
+                const daysText = teacher.days.map(day => dayMap[day]).join('，');
+                const daysShortText = teacher.days.map(day => `周${dayShortMap[day]}`).join('、');
+                
+                html += `
+                <div class="teacher-item" id="teacher-${teacher.id}">
+                    <div class="teacher-name">${teacher.name}</div>
+                    <div class="teacher-days">${daysText} (${daysShortText})</div>
+                    <div>
+                        <button class="delete-btn" onclick="deleteTeacher(${teacher.id})" title="删除">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <button class="btn" style="padding: 8px 12px; margin-left: 8px;" onclick="editTeacher(${teacher.id})" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 更新统计概览
+        function updateSummary() {
+            const summaryGrid = document.getElementById('summaryGrid');
+            
+            // 初始化每天计数
+            const dayCounts = {
+                'monday': 0,
+                'tuesday': 0,
+                'wednesday': 0,
+                'thursday': 0,
+                'friday': 0
+            };
+            
+            // 统计每天选择的教师数
+            teachers.forEach(teacher => {
+                teacher.days.forEach(day => {
+                    if (dayCounts.hasOwnProperty(day)) {
+                        dayCounts[day]++;
+                    }
+                });
+            });
+            
+            // 生成统计HTML
+            let html = '';
+            for (const [day, count] of Object.entries(dayCounts)) {
+                const dayName = dayMap[day];
+                const percentage = teachers.length > 0 ? Math.round((count / teachers.length) * 100) : 0;
+                
+                html += `
+                <div class="day-summary">
+                    <h4>${dayName}</h4>
+                    <div class="teachers-count">${count}</div>
+                    <p>位教师选择</p>
+                    <p>占比: ${percentage}%</p>
+                </div>
+                `;
+            }
+            
+            summaryGrid.innerHTML = html;
+        }
+        
+        // 导出数据
+        function exportData() {
+            if (teachers.length === 0) {
+                alert('暂无数据可导出！');
+                return;
+            }
+            
+            // 创建CSV内容
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF教师姓名,选择日期1,选择日期2\n";
+            
+            teachers.forEach(teacher => {
+                const row = [
+                    teacher.name,
+                    teacher.days.length > 0 ? dayMap[teacher.days[0]] : '',
+                    teacher.days.length > 1 ? dayMap[teacher.days[1]] : ''
+                ];
+                csvContent += row.join(",") + "\n";
+            });
+            
+            // 添加汇总信息
+            csvContent += "\n\n日期,选择人数,占比\n";
+            
+            const dayCounts = {
+                'monday': 0,
+                'tuesday': 0,
+                'wednesday': 0,
+                'thursday': 0,
+                'friday': 0
+            };
+            
+            teachers.forEach(teacher => {
+                teacher.days.forEach(day => {
+                    if (dayCounts.hasOwnProperty(day)) {
+                        dayCounts[day]++;
+                    }
+                });
+            });
+            
+            for (const [day, count] of Object.entries(dayCounts)) {
+                const percentage = teachers.length > 0 ? ((count / teachers.length) * 100).toFixed(1) : 0;
+                csvContent += `${dayMap[day]},${count},${percentage}%\n`;
+            }
+            
+            // 创建下载链接
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `教师锻炼时间选择_${new Date().toLocaleDateString()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showMessage('数据已导出为CSV文件！');
+        }
+        
+        // 保存数据到本地存储
+        function saveTeachers() {
+            localStorage.setItem('teacherExerciseData', JSON.stringify(teachers));
+        }
+        
+        // 从本地存储加载数据
+        function loadTeachers() {
+            const storedTeachers = localStorage.getItem('teacherExerciseData');
+            if (storedTeachers) {
+                teachers = JSON.parse(storedTeachers);
+                updateTeachersList();
+            }
+        }
+        
+        // 显示临时消息
+        function showMessage(message) {
+            // 移除现有的消息
+            const existingMessage = document.querySelector('.message-toast');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // 创建新消息
+            const messageEl = document.createElement('div');
+            messageEl.className = 'message-toast';
+            messageEl.textContent = message;
+            messageEl.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #1a6dbb;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 500;
+                animation: fadeIn 0.3s;
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                messageEl.style.animation = 'fadeOut 0.5s';
+                setTimeout(() => {
+                    if (messageEl.parentNode) {
+                        messageEl.parentNode.removeChild(messageEl);
+                    }
+                }, 500);
+            }, 3000);
+        }
+        
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
